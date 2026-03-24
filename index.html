@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CET-4 Reading & Translation Practice | 四级综合实训</title>
+<style>
+/* ─── Design tokens ─── */
+:root {
+  --blue:       #2563eb;
+  --blue-light: #dbeafe;
+  --blue-dark:  #1e40af;
+  --red:        #dc2626;
+  --red-light:  #fee2e2;
+  --green:      #059669;
+  --green-light:#d1fae5;
+  --amber:      #d97706;
+  --amber-light:#fef3c7;
+  --slate-50:   #f8fafc;
+  --slate-100:  #f1f5f9;
+  --slate-200:  #e2e8f0;
+  --slate-300:  #cbd5e1;
+  --slate-400:  #94a3b8;
+  --slate-500:  #64748b;
+  --slate-700:  #334155;
+  --slate-800:  #1e293b;
+  --slate-900:  #0f172a;
+  --white:      #ffffff;
+  --radius:     8px;
+  --shadow-lg:  0 10px 30px rgba(0,0,0,.12);
+  --transition: .2s ease;
+  --highlight:  #fef08a;
+}
+
+/* ─── Reset & base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--slate-100); color: var(--slate-800);
+  min-height: 100vh; padding: 20px 16px 40px;
+  display: flex; flex-direction: column; align-items: center;
+}
+
+/* ─── Outer shell ─── */
+.app {
+  width: 100%; max-width: 1100px; background: var(--white);
+  border-radius: 12px; box-shadow: var(--shadow-lg); overflow: hidden;
+  border-top: 5px solid var(--blue); display: flex; flex-direction: column;
+  position: relative;
+}
+
+/* ══════════════ HEADER ══════════════ */
+.header {
+  padding: 18px 28px; background: var(--slate-50); border-bottom: 1px solid var(--slate-200);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+}
+.header-left h1 { font-size: 1.15rem; font-weight: 700; color: var(--slate-900); display: flex; align-items: center; gap: 8px; }
+.header-meta { display: flex; gap: 8px; margin-top: 5px; flex-wrap: wrap; align-items: center; }
+.tag { font-size: .72rem; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: .4px; }
+.tag-blue { background: var(--blue-light); color: var(--blue-dark); }
+.tag-slate { background: var(--slate-200); color: var(--slate-700); }
+.tag-text { background: var(--amber-light); color: var(--amber); border: 1px solid #fcd34d;}
+
+.header-right {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: flex-end;
+}
+
+/* 顶部：综合报告按钮 */
+.btn-global-report {
+  background: var(--slate-800); color: var(--amber-light); border: none; padding: 10px 18px; border-radius: var(--radius);
+  font-size: .9rem; font-weight: 800; cursor: pointer; transition: all var(--transition);
+  display: flex; align-items: center; gap: 6px; box-shadow: var(--shadow-sm);
+}
+.btn-global-report:hover { background: var(--slate-900); color: var(--amber); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+/* Global Tabs for Texts */
+.text-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.text-tab {
+  padding: 8px 20px; text-align: center; font-weight: 700; font-size: .85rem;
+  border-radius: var(--radius); border: 2px solid var(--slate-200); background: var(--white);
+  color: var(--slate-500); cursor: pointer; transition: all var(--transition); flex-grow: 1; max-width: max-content;
+}
+.text-tab:hover { border-color: var(--blue-light); color: var(--blue); }
+.text-tab.active { background: var(--blue); border-color: var(--blue); color: var(--white); box-shadow: 0 2px 6px rgba(37,99,235,.2);}
+
+/* ══════════════ MAIN CONTENT ══════════════ */
+.content { display: grid; grid-template-columns: 1.2fr 0.8fr; min-height: 520px; }
+
+/* ─── LEFT: Scenario panel ─── */
+.scenario {
+  padding: 28px; border-right: 1px solid var(--slate-200);
+  display: flex; flex-direction: column; gap: 20px;
+  max-height: 750px; overflow-y: auto; scroll-behavior: smooth;
+}
+.panel-label { font-size: .7rem; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 1.2px; }
+
+/* Info strip */
+.patient-strip {
+  background: var(--slate-50); border: 1px solid var(--slate-200);
+  border-radius: var(--radius); padding: 12px 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px;
+}
+.patient-strip h2 { font-size: 1rem; font-weight: 700; grid-column: 1 / -1; color: var(--slate-900); margin-bottom: 4px; }
+.pi { font-size: .8rem; color: var(--slate-500); }
+
+/* Article */
+.article { font-size: .98rem; line-height: 1.85; color: var(--slate-700); text-align: justify; }
+.article p { margin-bottom: 14px; text-indent: 0; }
+.para-num { font-weight: 700; color: var(--slate-400); font-size: 1.05rem; margin-right: 6px; user-select: none; }
+.sen { transition: background-color 0.4s ease; border-radius: 4px; }
+.sen.highlight { background-color: var(--highlight); }
+
+.clue { transition: all 0.4s ease; border-radius: 2px; }
+.clue.active { background-color: var(--amber-light); border-bottom: 2px solid var(--amber); font-weight: 600; color: var(--slate-900); }
+
+.kw {
+  display: inline-block; background: var(--blue-light); color: var(--blue);
+  font-weight: 600; padding: 0 4px; margin: 0 2px; border-radius: 4px;
+  cursor: pointer; transition: all var(--transition);
+}
+.kw:hover, .kw.active { background: var(--blue); color: var(--white); }
+
+/* ─── RIGHT: Task panel ─── */
+.tasks {
+  padding: 28px; background: var(--slate-50);
+  display: flex; flex-direction: column; gap: 16px;
+  max-height: 750px; overflow-y: auto; scroll-behavior: smooth;
+}
+
+.task-card { background: var(--white); border: 1px solid var(--slate-200); border-radius: var(--radius); padding: 18px; display: flex; flex-direction: column;}
+.task-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.task-badge { font-size: .65rem; font-weight: 800; padding: 3px 7px; border-radius: 4px; text-transform: uppercase; }
+.badge-reading { background: var(--blue); color: var(--white); }
+.badge-trans { background: #7c3aed; color: var(--white); }
+.task-type-label { font-size: .8rem; color: var(--slate-500); font-weight: 500; }
+.task-q { font-size: .92rem; color: var(--slate-700); margin-bottom: 8px; line-height: 1.5; font-weight: 600; }
+
+.options { display: flex; flex-direction: column; gap: 7px; margin-top: 5px;}
+.opt-label {
+  display: flex; align-items: flex-start; gap: 9px; padding: 8px 12px;
+  border: 1px solid var(--slate-200); border-radius: 6px; cursor: pointer;
+  font-size: .88rem; color: var(--slate-700); transition: all var(--transition); line-height: 1.4;
+}
+.opt-label:hover { border-color: var(--blue); background: var(--blue-light); }
+.opt-label input { accent-color: var(--blue); margin-top: 3px; }
+.opt-label.correct-opt { border-color: var(--green); background: var(--green-light); color: var(--green); font-weight: 600; }
+.opt-label.wrong-opt   { border-color: var(--red);   background: var(--red-light);   color: var(--red);   }
+
+/* Translation Text Input */
+.text-input {
+  width: 100%; padding: 12px 14px; border: 1px solid var(--slate-200);
+  border-radius: 6px; font-size: .92rem; font-family: inherit; color: var(--slate-800);
+  transition: border var(--transition); background: var(--white); resize: vertical; line-height: 1.5;
+}
+.text-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(37,99,235,.1); }
+.text-input.correct-input { border-color: var(--green); background: var(--green-light); }
+.text-input.wrong-input   { border-color: var(--red);   background: var(--red-light); }
+
+.feedback { margin-top: 10px; padding: 10px 12px; border-radius: 6px; font-size: .85rem; line-height: 1.5; display: none; }
+.feedback.show { display: block; }
+.feedback.ok  { background: var(--green-light); color: var(--green); border: 1px solid #a7f3d0; }
+.feedback.bad { background: var(--red-light);   color: var(--red);   border: 1px solid #fca5a5; }
+.feedback.ref { background: var(--amber-light); color: var(--amber); border: 1px solid #fcd34d; }
+
+.task-footer { display: flex; justify-content: flex-end; margin-top: 8px; }
+.locate-btn {
+  font-size: 0.8rem; color: var(--blue); font-weight: 700; cursor: pointer; display: none;
+  background: var(--blue-light); padding: 5px 10px; border-radius: 4px; transition: background 0.2s;
+}
+.locate-btn:hover { background: #bfdbfe; }
+.locate-btn.show { display: inline-block; }
+
+/* Action Buttons Container */
+.action-buttons { display: flex; gap: 10px; margin-top: auto; padding-top: 16px; width: 100%; }
+.btn-submit {
+  flex: 1; background: var(--blue); color: var(--white); border: none;
+  padding: 13px 20px; border-radius: var(--radius); font-size: .95rem; font-weight: 700;
+  cursor: pointer; transition: all var(--transition); display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-submit:hover { background: var(--blue-dark); }
+.btn-restart {
+  background: var(--white); color: var(--slate-700); border: 2px solid var(--slate-200);
+  padding: 11px 20px; border-radius: var(--radius); font-size: .95rem; font-weight: 700;
+  cursor: pointer; transition: all var(--transition); display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-restart:hover { background: var(--slate-100); border-color: var(--slate-300); }
+
+/* 右侧底部：综合报告按钮 */
+.btn-global-report-main {
+  width: 100%; margin-top: 12px; background: var(--slate-800); color: var(--amber-light); border: none;
+  padding: 14px 20px; border-radius: var(--radius); font-size: .95rem; font-weight: 800;
+  cursor: pointer; transition: all var(--transition); display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-global-report-main:hover { background: var(--slate-900); color: var(--amber); }
+
+/* ══════════════ VOCAB BAR ══════════════ */
+.vocab-bar {
+  background: var(--slate-800); padding: 14px 28px;
+  display: flex; flex-direction: column; border-top: 1px solid var(--slate-700); max-height: 180px;
+}
+.vocab-bar-header { display: flex; align-items: center; margin-bottom: 8px; }
+.vocab-bar-label { font-size: .72rem; text-transform: uppercase; letter-spacing: 1px; color: var(--slate-400); font-weight: 700; }
+#vocab-chips { display: flex; flex-wrap: wrap; gap: 8px; overflow-y: auto; padding-bottom: 5px; }
+#vocab-chips::-webkit-scrollbar { width: 6px; }
+#vocab-chips::-webkit-scrollbar-track { background: var(--slate-800); }
+#vocab-chips::-webkit-scrollbar-thumb { background: var(--slate-600); border-radius: 3px; }
+
+.vocab-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1);
+  border-radius: 6px; padding: 5px 10px; cursor: pointer; transition: all var(--transition);
+}
+.vocab-chip:hover { background: rgba(37,99,235,.4); border-color: rgba(96,165,250,.5); }
+.vocab-chip .vw { font-size: .85rem; font-weight: 700; color: #93c5fd; }
+
+/* ══════════════ VOCAB POPUP CARD ══════════════ */
+.vocab-popup {
+  position: fixed; background: var(--white); border-radius: 10px;
+  box-shadow: 0 8px 32px rgba(0,0,0,.18); border: 1px solid var(--slate-200);
+  border-top: 3px solid var(--blue); padding: 18px 20px; max-width: 340px;
+  z-index: 1000; display: none;
+}
+.vocab-popup.show { display: block; }
+.vp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2px;}
+.vp-word-wrap { display: flex; align-items: center; gap: 8px; }
+.vp-word { font-size: 1.15rem; font-weight: 800; color: var(--blue-dark); }
+.vp-speak { background: var(--blue-light); border: none; cursor: pointer; font-size: 0.9rem; padding: 4px; display: flex; align-items: center; justify-content: center; border-radius: 50%; width: 26px; height: 26px; transition: background 0.2s; }
+.vp-speak:hover { background: #bfdbfe; }
+.vp-phon { font-size: .8rem; color: var(--slate-400); font-style: italic; margin-bottom: 8px; }
+.vp-divider { height: 1px; background: var(--slate-100); margin: 10px 0; }
+.vp-def-block { margin-bottom: 12px; }
+.vp-pos { font-size: .7rem; background: var(--blue-light); color: var(--blue); padding: 2px 6px; border-radius: 4px; font-weight: 700; display: inline-block; margin-bottom: 4px;}
+.vp-eng { font-size: .85rem; color: var(--slate-700); line-height: 1.4; margin-bottom: 2px; }
+.vp-chn { font-size: .85rem; color: var(--slate-500); line-height: 1.4; font-weight: 600;}
+.vp-close { background: none; border: none; cursor: pointer; color: var(--slate-400); font-size: 1.2rem; line-height: 1; margin-top:-5px; }
+.vp-close:hover { color: var(--slate-700); }
+
+/* ══════════════ OVERLAYS (SINGLE REPORT & GLOBAL REPORT) ══════════════ */
+.overlay {
+  position: fixed; inset: 0; background: rgba(15,23,42,.6); backdrop-filter: blur(4px);
+  z-index: 500; display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.overlay.show { display: flex; }
+.summary-card {
+  background: var(--white); border-radius: 12px; box-shadow: var(--shadow-lg);
+  padding: 32px 36px; max-width: 550px; width: 100%; text-align: center;
+  display: flex; flex-direction: column; gap: 15px; max-height: 90vh; overflow-y: auto;
+}
+.report-header { display: flex; justify-content: space-around; align-items: center; background: var(--slate-50); padding: 15px; border-radius: 8px; border: 1px solid var(--slate-200);}
+.stat-box { display: flex; flex-direction: column; align-items: center; }
+.stat-val { font-size: 2rem; font-weight: 900; color: var(--blue); line-height: 1; }
+.stat-label { font-size: .8rem; color: var(--slate-500); text-transform: uppercase; margin-top: 4px; font-weight: 600;}
+
+/* Chart */
+.chart-container { margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--slate-100); }
+.chart-title { font-size: .9rem; color: var(--slate-700); font-weight: 700; margin-bottom: 15px; text-align: left;}
+.bar-wrap { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.bar-label { width: 100px; text-align: right; font-size: .85rem; color: var(--slate-600); font-weight: 600;}
+.bar-track { flex: 1; height: 16px; background: var(--slate-100); border-radius: 8px; overflow: hidden; position: relative; }
+.bar-fill { height: 100%; background: var(--red); border-radius: 8px; transition: width 0.5s ease; width: 0%;}
+.bar-val { width: 25px; font-size: .85rem; color: var(--slate-800); font-weight: 700; text-align: left;}
+
+.btn-group { display: flex; gap: 10px; justify-content: center; margin-top: 20px; flex-wrap: wrap;}
+.btn-return { background: var(--slate-200); color: var(--slate-700); border: none; padding: 12px 20px; border-radius: var(--radius); font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .2s; }
+.btn-return:hover { background: var(--slate-300); }
+.btn-dl { background: var(--slate-800); color: white; border: none; padding: 12px 20px; border-radius: var(--radius); font-size: .9rem; font-weight: 700; cursor: pointer; transition: background .2s; }
+.btn-dl:hover { background: var(--slate-900); }
+.btn-restart-modal { background: var(--blue); color: white; border: none; padding: 12px 20px; border-radius: var(--radius); font-size: .9rem; font-weight: 700; cursor: pointer; }
+.btn-restart-modal:hover { background: var(--blue-dark); }
+
+/* Global Report Table Styles */
+.global-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; margin-top: 10px; }
+.global-table th { padding: 12px 8px; border-bottom: 2px solid var(--slate-200); color: var(--slate-700); font-weight: 700; }
+.global-table td { padding: 14px 8px; border-bottom: 1px solid var(--slate-100); }
+
+
+/* ══════════════ 移动端自适应核心 ══════════════ */
+@media (max-width: 800px) {
+  body { padding: 10px 8px 40px; }
+  .content { display: flex; flex-direction: column; }
+  .scenario, .tasks { max-height: none; overflow-y: visible; padding: 20px 16px; }
+  .header { padding: 14px 16px; flex-direction: column; align-items: flex-start;}
+  .header-left h1 { font-size: 1.1rem; }
+
+  .header-right { width: 100%; justify-content: flex-start; margin-top: 12px; gap: 10px;}
+  .text-tabs { width: 100%; justify-content: space-between; }
+  .text-tab { padding: 8px 12px; font-size: .8rem; }
+  .btn-global-report { flex: 1; justify-content: center; }
+
+  .vocab-bar { position: sticky; bottom: 0; z-index: 100; max-height: 140px; padding: 10px 16px; box-shadow: 0 -4px 10px rgba(0,0,0,0.15); }
+  .vocab-popup { top: 50% !important; left: 50% !important; transform: translate(-50%, -50%) !important; width: 90vw !important; max-width: 340px; }
+  .summary-card { padding: 24px 20px; max-height: 85vh; }
+  .report-header { flex-direction: column; gap: 12px; }
+  .action-buttons { flex-direction: column; }
+  .btn-group { flex-direction: column; width: 100%; }
+  .btn-group button { width: 100%; margin: 0; }
+}
+
+/* ══════════════ 打印模式 ══════════════ */
+@media print {
+  @page { margin: 1cm; size: auto; }
+  body { background: white !important; padding: 0 !important; margin: 0 !important; }
+  .app, .vocab-popup, .vocab-bar { display: none !important; }
+  .overlay { display: none !important; position: static !important; background: transparent !important; backdrop-filter: none !important; padding: 0 !important; }
+  .overlay.print-active { display: block !important; }
+  .summary-card { box-shadow: none !important; border: none !important; max-width: 100% !important; margin: 0 auto !important; padding: 0 !important; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  #btn-group { display: none !important; }
+  .text-tabs { display: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="vocab-popup" id="vocab-popup">
+  <div class="vp-header">
+    <div class="vp-word-wrap">
+      <div class="vp-word" id="vp-word"></div>
+      <button class="vp-speak" id="vp-speak" title="发音">🔊</button>
+    </div>
+    <button class="vp-close" id="vp-close">✕</button>
+  </div>
+  <div class="vp-phon" id="vp-phon"></div>
+  <div class="vp-divider"></div>
+  <div id="vp-defs-container"></div>
+</div>
+
+<div class="overlay" id="single-overlay">
+  <div class="summary-card" id="summary-card">
+    <h2 style="font-size: 1.4rem; color: var(--slate-900);">📊 单项练习报告</h2>
+
+    <div class="report-header" id="report-header">
+      <div class="stat-box">
+        <div class="stat-val" id="stat-score">0/5</div>
+        <div class="stat-label">Score 得分</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val" id="stat-acc" style="color: var(--green);">0%</div>
+        <div class="stat-label">Accuracy 正确率</div>
+      </div>
+    </div>
+
+    <div class="chart-container" id="chart-container">
+      <div class="chart-title" id="chart-title">错题类型分析 (错题数量)</div>
+      <div id="bars-wrapper"></div>
+    </div>
+
+    <div class="btn-group" id="btn-group">
+      <button class="btn-return" id="btn-return" onclick="document.getElementById('single-overlay').classList.remove('show'); document.getElementById('single-overlay').classList.remove('print-active');">🔙 返回解析</button>
+      <button class="btn-dl" id="btn-download" onclick="printSingleReport()">📥 打印本页报告</button>
+      <button class="btn-restart-modal" id="btn-restart-modal">↻ 重新练习</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="global-overlay">
+  <div class="summary-card" style="max-width: 650px;">
+    <h2 style="font-size: 1.5rem; color: var(--slate-900);">🏆 综合实训总报告 (Final Report)</h2>
+
+    <div id="global-report-content"></div>
+
+    <div style="margin-top:25px; padding:15px; border:1px dashed var(--slate-300); border-radius:8px; min-height:120px; text-align:left;">
+      <b style="color:var(--slate-700)">教师评语 (Teacher's Comments):</b>
+      <br><br><br><br>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn-return" onclick="document.getElementById('global-overlay').classList.remove('show'); document.getElementById('global-overlay').classList.remove('print-active');">🔙 返回练习</button>
+      <button class="btn-dl" onclick="printGlobalReport()">📥 打印总报告交卷</button>
+    </div>
+  </div>
+</div>
+
+<div class="app" id="app">
+
+  <div class="header">
+    <div class="header-left">
+      <h1>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--blue)"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+        四级阅读与翻译实训
+      </h1>
+      <div class="header-meta">
+        <span class="tag tag-blue" id="unit-tag">Unit 1</span>
+        <span class="tag tag-text" id="text-tag-display">Text A</span>
+        <span class="tag tag-slate" id="book-tag">新视野大学英语 (第4版)</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="text-tabs" id="text-tabs">
+        <button class="text-tab active" data-idx="0">Text A</button>
+        <button class="text-tab" data-idx="1">Text B</button>
+        <button class="text-tab" data-idx="2">翻译训练</button>
+      </div>
+      <button class="btn-global-report" onclick="showGlobalReportModal()">🏆 综合总报告</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div class="scenario" id="scenario-panel">
+      <span class="panel-label" id="left-panel-label">第一部分 · 阅读文章</span>
+      <div class="patient-strip" id="patient-strip">
+        <h2 id="pt-name">Title</h2>
+        <div class="pi"><strong>主题:</strong> <span id="pt-theme">Theme</span></div>
+        <div class="pi"><strong>内容:</strong> <span id="pt-wordcount">0 words</span></div>
+      </div>
+      <div class="article" id="article-text">
+        </div>
+    </div>
+
+    <div class="tasks" id="tasks-panel">
+      <span class="panel-label" id="right-panel-label" style="margin-top: 0px;">第二部分 · 阅读选择题</span>
+      <div id="tasks-container"></div>
+
+      <div class="action-buttons" id="action-buttons">
+        <button class="btn-submit" id="btn-submit">提交答案 ↗</button>
+        <button class="btn-restart" id="btn-restart-main" style="display:none;">↻ 重新练习</button>
+      </div>
+      <button class="btn-global-report-main" onclick="showGlobalReportModal()">🏆 查看综合成绩总报告</button>
+    </div>
+  </div>
+
+  <div class="vocab-bar" id="vocab-bar">
+    <div class="vocab-bar-header">
+      <span class="vocab-bar-label">核心词汇与短语 (点击发音/高亮)</span>
+    </div>
+    <div id="vocab-chips"></div>
+  </div>
+</div>
+
+<script>
+// ================= 1. 真实人声 TTS (调用有道词典API) =================
+function speak(word) {
+  const audioUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(word)}&type=2`;
+  const audio = new Audio(audioUrl);
+  audio.play().catch(e => console.log('浏览器限制自动播放，需用户先交互', e));
+}
+
+// ══════════════════════════════════════════════════════════
+//  DATA — Unit Passages & Translations
+// ══════════════════════════════════════════════════════════
+const UNIT_NAME = "Unit 1";
+
+const PASSAGES = [
+  // ----------------- TEXT A -----------------
+  {
+    type: 'reading',
+    title: 'Toward a brighter future for all',
+    theme: '校长迎新演讲 / 大学生活',
+    wordCount: '778 words',
+    content: `
+      <p><span class="para-num">1.</span> <span class="sen">Good afternoon! As president of the university, I am proud to welcome you to this university.</span> <span class="sen"><span class="clue" id="clue-0">Your achievement is the <kw class="kw" data-word="triumph">triumph</kw> of years of hard work, both of your own and of your parents and teachers.</span></span> <span class="sen">Here at the university, we <kw class="kw" data-word="pledge">pledge</kw> to make your educational experience as rewarding as possible.</span></p>
+      <p><span class="para-num">2.</span> <span class="sen">In welcoming you to the university, I am reminded of my own high school graduation and the photograph my mom took of my dad and me.</span> <span class="sen">"<kw class="kw" data-word="pose">pose</kw> naturally," Mom instructed us.</span> <span class="sen">"Wait!" said Dad. "Let's take a picture of me handing him an alarm clock."</span> <span class="sen">The clock woke me up every morning in college. It is still on my office desk.</span></p>
+      <p><span class="para-num">3.</span> <span class="sen">Let me share with you something that you may not expect.</span> <span class="sen">You will miss your old <kw class="kw" data-word="routine">routines</kw> and your parents' reminders to work hard and <kw class="kw" data-word="attain">attain</kw> your best.</span> <span class="sen">You may have cried tears of joy to be finally finished with high school, and your parents may have cried tears of joy to be finally finished with doing your laundry!</span> <span class="sen">But know this: The future is built on the strong <kw class="kw" data-word="foundation">foundation</kw> of the past.</span></p>
+      <p><span class="para-num">4.</span> <span class="sen">For you, these next four years will be a time unlike any other.</span> <span class="sen">Here you are surrounded by great <kw class="kw" data-word="resource">resources</kw>: interesting students from all over the country, a learned and caring <kw class="kw" data-word="faculty">faculty</kw>, a <kw class="kw" data-word="comprehensive">comprehensive</kw> library, great sports <kw class="kw" data-word="facility">facilities</kw>, and student organizations covering every possible interest - from the arts to science, to <kw class="kw" data-word="community">community</kw> service, and so on.</span> <span class="sen">You will have the freedom to <kw class="kw" data-word="explore">explore</kw> and learn about new subjects.</span> <span class="sen">You will learn to get by on very little sleep, meet <kw class="kw" data-word="fascinating">fascinating</kw> people, and <kw class="kw" data-word="pursue">pursue</kw> new <kw class="kw" data-word="passion">passions</kw>.</span> <span class="sen">I want to encourage you to make the most of this <kw class="kw" data-word="unique">unique</kw> experience, and to use your energy and <kw class="kw" data-word="enthusiasm">enthusiasm</kw> to reap the benefits of this <kw class="kw" data-word="opportunity">opportunity</kw>.</span></p>
+      <p><span class="para-num">5.</span> <span class="sen">You may feel <kw class="kw" data-word="overwhelm">overwhelmed</kw> by the wealth of courses <kw class="kw" data-word="available">available</kw> to you.</span> <span class="sen">You will not be able to experience them all, but sample them widely! College offers many things to do and to learn, and each of them offers a different way to see the world.</span> <span class="sen"><span class="clue" id="clue-1">If I could give you only one piece of advice about selecting courses, it would be this: Challenge yourself!</span></span> <span class="sen">Don't <kw class="kw" data-word="assume">assume</kw> that you know in advance what fields will interest you the most.</span> <span class="sen">Take some courses in fields you have never tried before.</span> <span class="sen">You will not only <kw class="kw" data-word="emerge">emerge</kw> as a more broadly-educated person, but also stand a chance of discovering an unsuspected passion that will help to shape your future.</span></p>
+      <p><span class="para-num">6.</span> <span class="sen"><span class="clue" id="clue-2">A wonderful example of this is Leonardo da Vinci, who originally studied painting and <kw class="kw" data-word="sculpture">sculpture</kw>.</span></span> <span class="sen">Over time, Leonardo da Vinci paired his studies in art with his love of science and nature, which made him a famous painter, sculptor, <kw class="kw" data-word="draftsman">draftsman</kw>, engineer, scientist, and <kw class="kw" data-word="architect">architect</kw>.</span></p>
+      <p><span class="para-num">7.</span> <span class="sen">Here at the university, it may not always be pleasant to have so many new experiences all at once.</span> <span class="sen">In your dorm, the student next door may repeatedly play the one song, which gives you a <kw class="kw" data-word="giant">giant</kw> headache.</span> <span class="sen">You may be an early bird while your roommate is a night <kw class="kw" data-word="owl">owl</kw>.</span> <span class="sen">And still, you and your roommate may become best friends. Don't worry if you become a little uncomfortable with some of your new experiences.</span> <span class="sen">I promise you that the happy experiences will <kw class="kw" data-word="outweigh">outweigh</kw> the unpleasant ones.</span> <span class="sen"><span class="clue" id="clue-3">And I promise that <kw class="kw" data-word="virtually">virtually</kw> all of them will provide you with valuable lessons which will <kw class="kw" data-word="enrich">enrich</kw> your life.</span></span> <span class="sen">So, with a <kw class="kw" data-word="glow">glow</kw> in your eyes and a song in your heart, step forward to meet these new experiences!</span></p>
+      <p><span class="para-num">8.</span> <span class="sen">We have confidence that your journey toward self-discovery and your progress toward finding your own passion will <kw class="kw" data-word="yield">yield</kw> more than personal advancement.</span> <span class="sen">We believe that as you become members of our community of scholars, you will soon come to recognize that with the <kw class="kw" data-word="abundant">abundant</kw> opportunities for self-enrichment provided by the university, there also come <kw class="kw" data-word="responsibility">responsibilities</kw>.</span> <span class="sen">A wise man said: "Education is simply the soul of a society as it passes from one generation to another."</span> <span class="sen">You are the <kw class="kw" data-word="inheritor">inheritors</kw> of the hard work of your families and the hard work of many countless others who came before you.</span> <span class="sen">They built and <kw class="kw" data-word="transmit">transmitted</kw> the knowledge you will need to succeed.</span> <span class="sen">Now it is your turn.</span> <span class="sen">What knowledge will you <kw class="kw" data-word="acquire">acquire</kw>?</span> <span class="sen">What passions will you discover?</span> <span class="sen"><span class="clue" id="clue-4">What will you do to build a strong and <kw class="kw" data-word="prosperous">prosperous</kw> future for the generations that will come after you?</span></span></p>
+    `,
+    vocab: [
+      { word: 'triumph', phon: '/ˈtraɪ.əmf/', defs: [{ pos: 'n. [C]', eng: 'an important victory or success after a difficult struggle', chn: '(尤指苦战后获得的)胜利，成功，成就' }] },
+      { word: 'pledge', phon: '/pledʒ/', defs: [{ pos: 'vt.', eng: 'make a formal, usu. public, promise that you will do sth.', chn: '发誓；保证；许诺' }, { pos: 'n. [C]', eng: '(fml.) a serious promise or agreement...', chn: '(尤指公开或正式作出的)誓言，誓约' }] },
+      { word: 'pose', phon: '/pəʊz/', defs: [{ pos: 'vi.', eng: 'sit or stand somewhere so that sb. can take a photograph of you...', chn: '(为照相或画像而)摆姿势' }, { pos: 'vt.', eng: 'create a difficult or dangerous situation', chn: '造成，导致(困难或危险)' }] },
+      { word: 'routine', phon: '/ruːˈtiːn/', defs: [{ pos: 'n. [C, U]', eng: 'your usual way of doing things, esp. when you do them in a fixed order...', chn: '例行公事；常规；惯例' }, { pos: 'a.', eng: 'happening as a normal part of a job or process', chn: '常规的；例行的；惯常的' }] },
+      { word: 'attain', phon: '/əˈteɪn/', defs: [{ pos: 'vt.', eng: '(fml.) succeed in achieving sth. after trying for a long time', chn: '(通过长时间努力而)得到，获得，赢得' }] },
+      { word: 'foundation', phon: '/faʊnˈdeɪ.ʃən/', defs: [{ pos: 'n. [C]', eng: 'the most basic part of sth. from which the rest of it develops', chn: '基础' }] },
+      { word: 'resource', phon: '/rɪˈsɔːs/', defs: [{ pos: 'n. [C]', eng: 'sth. you can use to help you to achieve sth., esp. in your work or study', chn: '资源' }, { pos: 'n. [C, usu. pl.]', eng: 'things such as coal, trees, and oil...', chn: '自然资源' }] },
+      { word: 'faculty', phon: '/ˈfæk.əl.ti/', defs: [{ pos: 'n. [U]', eng: '(AmE) all the teachers in a university, college, or school', chn: '全体教员' }, { pos: 'n. [C, usu. pl.]', eng: 'a natural ability, such as the ability to see, hear, or think clearly', chn: '官能；天赋' }] },
+      { word: 'comprehensive', phon: '/ˌkɒm.prɪˈhen.sɪv/', defs: [{ pos: 'a.', eng: 'complete and including everything that is necessary', chn: '全面的；综合的；包罗万象的；详尽的' }] },
+      { word: 'facility', phon: '/fəˈsɪl.ə.ti/', defs: [{ pos: 'n. (~ies) [pl.]', eng: 'rooms, equipment, or services that are provided for a particular purpose', chn: '(为某种目的而提供的)设施，设备' }] },
+      { word: 'community', phon: '/kəˈmjuː.nə.ti/', defs: [{ pos: 'n. [C]', eng: 'the people who live in the same area, town, etc.', chn: '(同住一地的人所构成的)社区' }, { pos: 'n. [C]', eng: 'a group of people who have the same interests, religion, race, etc.', chn: '(由有着相同兴趣等的人构成的)群体，团体' }] },
+      { word: 'explore', phon: '/ɪkˈsplɔːr/', defs: [{ pos: 'vt.', eng: 'examine or discuss a subject, idea, etc. thoroughly', chn: '探讨，研究(主题、思想等)' }, { pos: 'v.', eng: 'travel around an area in order to learn about it or search for sth.', chn: '勘探；探测；考察' }] },
+      { word: 'fascinating', phon: '/ˈfæs.ən.eɪ.tɪŋ/', defs: [{ pos: 'a.', eng: 'extremely interesting and attractive', chn: '极有吸引力的；迷人的' }] },
+      { word: 'pursue', phon: '/pəˈsjuː/', defs: [{ pos: 'vt.', eng: 'try to achieve sth.', chn: '追求；致力于' }, { pos: 'vt.', eng: 'chase sb. or sth. in order to catch them', chn: '追赶；追逐' }] },
+      { word: 'passion', phon: '/ˈpæʃ.ən/', defs: [{ pos: 'n. [C]', eng: 'a very strong liking for sth.', chn: '强烈的爱好；热爱' }, { pos: 'n. [C, U]', eng: 'a very strong belief or feeling about sth.', chn: '强烈的情感；激情' }] },
+      { word: 'unique', phon: '/juːˈniːk/', defs: [{ pos: 'a.', eng: 'very special, unusual, or good', chn: '特别的；极不寻常的；极好的' }, { pos: 'a.', eng: 'not the same as anything or anyone else', chn: '不同的；独特的' }] },
+      { word: 'enthusiasm', phon: '/ɪnˈθjuː.zi.æz.əm/', defs: [{ pos: 'n. [U]', eng: 'the feeling of being very interested in sth. or excited by it', chn: '热爱；热情；热心' }] },
+      { word: 'opportunity', phon: '/ˌɒp.əˈtjuː.nə.ti/', defs: [{ pos: 'n. [C, U]', eng: 'a chance to do sth. or an occasion when it is easy for you to do sth.', chn: '机会；时机' }] },
+      { word: 'overwhelm', phon: '/ˌəʊ.vəˈwelm/', defs: [{ pos: 'vt.', eng: '(usu. passive) exist in such great amounts that sb. or sth. cannot deal with them', chn: '(数量大得)使无法对付' }] },
+      { word: 'available', phon: '/əˈveɪ.lə.bəl/', defs: [{ pos: 'a.', eng: '(not usu. before noun) able to be obtained, taken, or used', chn: '可获得的；可利用的；现成的' }] },
+      { word: 'assume', phon: '/əˈsjuːm/', defs: [{ pos: 'vt.', eng: 'think that sth. is true, although you do not have definite proof', chn: '假定；假设；认为' }] },
+      { word: 'emerge', phon: '/ɪˈmɜːdʒ/', defs: [{ pos: 'vi.', eng: 'appear or become recognized', chn: '出现；为……所公认' }, { pos: 'vi.', eng: 'come out of sth. or out from behind sth.', chn: '出现；露出' }] },
+      { word: 'sculpture', phon: '/ˈskʌlp.tʃər/', defs: [{ pos: 'n. [U]', eng: 'the art of making objects out of stone, wood, clay, etc.', chn: '雕刻艺术；雕塑艺术' }] },
+      { word: 'draftsman', phon: '/ˈdrɑːfts.mən/', defs: [{ pos: 'n. [C]', eng: 'sb. whose job is to draw the plans for sth...', chn: '制图员' }, { pos: 'n. [C]', eng: 'sb. whose job is to draft official or legal documents', chn: '(官方或法律文件的)拟稿人，起草人' }] },
+      { word: 'architect', phon: '/ˈɑː.kɪ.tekt/', defs: [{ pos: 'n. [C]', eng: 'sb. whose job is to design buildings', chn: '建筑师' }, { pos: 'n. [C]', eng: '(the ~ of) the person who has the idea for sth...', chn: '设计师；缔造者' }] },
+      { word: 'giant', phon: '/ˈdʒaɪ.ənt/', defs: [{ pos: 'a.', eng: '(only before noun) extremely big...', chn: '巨大的；特大的' }] },
+      { word: 'owl', phon: '/aʊl/', defs: [{ pos: 'n. [C]', eng: '', chn: '猫头鹰' }] },
+      { word: 'outweigh', phon: '/ˌaʊtˈweɪ/', defs: [{ pos: 'vt.', eng: 'be more important or valuable than sth. else', chn: '比……更重要；比……更有价值' }] },
+      { word: 'virtually', phon: '/ˈvɜː.tʃu.ə.li/', defs: [{ pos: 'ad.', eng: 'almost', chn: '实际上；几乎；差不多' }, { pos: 'ad.', eng: 'on a computer, rather than in the real world', chn: '虚拟地；模拟地' }] },
+      { word: 'enrich', phon: '/ɪnˈrɪtʃ/', defs: [{ pos: 'vt.', eng: 'improve the quality of sth., esp. by adding things to it', chn: '使丰富；使充实；强化' }] },
+      { word: 'glow', phon: '/ɡləʊ/', defs: [{ pos: 'n. [sing.]', eng: 'a soft steady light', chn: '柔和稳定的光' }, { pos: 'vi.', eng: 'produce or reflect a soft steady light', chn: '发出柔和稳定的光' }] },
+      { word: 'yield', phon: '/jiːld/', defs: [{ pos: 'vt.', eng: 'produce a result, answer, or piece of information', chn: '得出(结果等)' }, { pos: 'vt.', eng: 'produce crops, profits, etc.', chn: '出产；产生' }, { pos: 'vi.', eng: 'finally agree to do what sb. else wants you to do', chn: '屈从；让步' }] },
+      { word: 'abundant', phon: '/əˈbʌn.dənt/', defs: [{ pos: 'a.', eng: '(fml.) existing or available in large quantities', chn: '大量的；丰富的；充裕的' }] },
+      { word: 'responsibility', phon: '/rɪˌspɒn.sɪˈbɪl.ə.ti/', defs: [{ pos: 'n. [C]', eng: 'sth. that you ought to do because it is morally or socially right', chn: '(道德、社会)责任，义务' }, { pos: 'n. [C]', eng: 'sth. that you must do as part of your job or duty', chn: '职责；任务；义务' }] },
+      { word: 'inheritor', phon: '/ɪnˈher.ɪ.tər/', defs: [{ pos: 'n. [C]', eng: 'sb. who follows an established way of life or thinking', chn: '(生活或思想方式的)后继者，继承人' }, { pos: 'n. [C]', eng: 'sb. who receives money, property, etc.', chn: '遗产继承人' }] },
+      { word: 'transmit', phon: '/trænzˈmɪt/', defs: [{ pos: 'vt.', eng: '(fml.) send or pass sth. from one person, place, or thing to another', chn: '传送；传递；传播' }] },
+      { word: 'acquire', phon: '/əˈkwaɪər/', defs: [{ pos: 'vt.', eng: 'gain knowledge or learn a skill', chn: '学到，获得(知识、技能)' }, { pos: 'vt.', eng: 'get or gain sth.', chn: '取得；获得' }] },
+      { word: 'prosperous', phon: '/ˈprɒs.pər.əs/', defs: [{ pos: 'a.', eng: '(fml.) rich and successful', chn: '富裕的；繁荣的；兴旺的' }] }
+    ],
+    qs: [
+      { type:'radio', errorType:'细节题', typeLabel:'第 1 题', clueId: 'clue-0', q:'1. What does the university president think of the freshmen\'s achievement of getting into the university?', options:['A) It is solely the result of their own outstanding intelligence.', 'B) It is the triumph of joint efforts from themselves, their parents, and teachers.', 'C) It is a natural process of growing up and becoming independent.', 'D) It is an unexpected reward from the university\'s admission office.'], correct: 1, fb_ok: '回答正确！第一段明确指出："Your achievement is the triumph of years of hard work, both of your own and of your parents and teachers." (这是你自己、父母和老师多年努力的结晶。)', fb_bad: '回答错误。第一段明确指出："Your achievement is the triumph of years of hard work, both of your own and of your parents and teachers." (这是你自己、父母和老师多年努力的结晶。)' },
+      { type:'radio', errorType:'主旨题', typeLabel:'第 2 题', clueId: 'clue-1', q:'2. What is the president\'s primary advice regarding selecting courses?', options:['A) To choose courses that are easy to pass to get a high GPA.', 'B) To stick strictly to the fields they are already familiar with.', 'C) To challenge themselves and try completely new fields.', 'D) To select courses that will guarantee a high-paying job.'], correct: 2, fb_ok: '回答正确！第五段指出："If I could give you only one piece of advice about selecting courses, it would be this: Challenge yourself!" (挑战自己，尝试未曾涉足的领域。)', fb_bad: '回答错误。第五段指出："If I could give you only one piece of advice about selecting courses, it would be this: Challenge yourself!" (校长建议挑战自己，尝试未曾涉足的领域。)' },
+      { type:'radio', errorType:'推断题', typeLabel:'第 3 题', clueId: 'clue-2', q:'3. Leonardo da Vinci is mentioned in the speech to show that ________.', options:['A) painting and sculpture are the most important subjects in college.', 'B) students should all strive to become famous artists or engineers.', 'C) art and science are contradictory and cannot be studied together.', 'D) exploring different fields can help discover unsuspected passions.'], correct: 3, fb_ok: '回答正确！达·芬奇被作为"A wonderful example"来论证上一段中发现"unsuspected passion"（意想不到的激情）的观点。', fb_bad: '回答错误。达·芬奇被作为"A wonderful example"来论证上一段中发现"unsuspected passion"（探索不同领域能帮助发现意想不到的激情）的观点。' },
+      { type:'radio', errorType:'细节题', typeLabel:'第 4 题', clueId: 'clue-3', q:'4. How should students view the unpleasant experiences in college according to the president?', options:['A) They should try their best to avoid them by staying in their dorms.', 'B) They should complain to the university administration immediately.', 'C) They should see them as valuable lessons that will enrich their lives.', 'D) They should ignore them completely and only focus on their studies.'], correct: 2, fb_ok: '回答正确！第七段提到："virtually all of them will provide you with valuable lessons which will enrich your life." (几乎所有不愉快的经历都会提供宝贵的教训，丰富你的人生。)', fb_bad: '回答错误。第七段提到："virtually all of them will provide you with valuable lessons which will enrich your life." (几乎所有不愉快的经历都会提供宝贵的教训，丰富你的人生。)' },
+      { type:'radio', errorType:'推断题', typeLabel:'第 5 题', clueId: 'clue-4', q:'5. What ultimate responsibility does the university expect the students to take on in the future?', options:['A) To strictly follow the traditional routines set by their parents.', 'B) To build a strong and prosperous future for the coming generations.', 'C) To donate their abundant financial resources back to the university.', 'D) To become the next generation of university professors.'], correct: 1, fb_ok: '回答正确！最后一段的设问："What will you do to build a strong and prosperous future for the generations that will come after you?" 暗示了学生为了子孙后代建设繁荣未来的责任。', fb_bad: '回答错误。最后一段的设问："What will you do to build a strong and prosperous future for the generations that will come after you?" 暗示了学生为了子孙后代建设繁荣未来的责任。' }
+    ]
+  },
+  // ----------------- TEXT B -----------------
+  {
+    type: 'reading',
+    title: 'What we wish',
+    theme: '父亲的信 / 大学建议',
+    wordCount: '776 words',
+    content: `
+      <p><span class="para-num">1.</span> <span class="sen">You are about to <kw class="kw" data-word="participate">participate</kw> in the next leg of your journey through life.</span> <span class="sen">For us, this part is bittersweet.</span> <span class="sen">As you go off to college, exciting new worlds will open up to you.</span> <span class="sen">They will inspire and challenge you; you will grow in <kw class="kw" data-word="incredible">incredible</kw> ways.</span></p>
+      <p><span class="para-num">2.</span> <span class="sen">This is also a moment of sadness.</span> <span class="sen">Your <kw class="kw" data-word="depart">departure</kw> to college makes it <kw class="kw" data-word="undeniably">undeniably</kw> clear that you are no longer a child.</span> <span class="sen">There has been no greater joy than watching you arrive at this moment.</span> <span class="sen">You have turned our greatest challenge into our greatest pride.</span> <span class="sen">Although we have brought you to this point, it is hard to watch you <kw class="kw" data-word="depart">depart</kw>.</span> <span class="sen">Remember above all things, we will miss you.</span></p>
+      <p><span class="para-num">3.</span> <span class="sen">College will be the most important time of your life.</span> <span class="sen">It is here that you will truly discover what learning is about.</span> <span class="sen">You often ask, "Why do I need to know this?"</span> <span class="sen">I encourage you to stay <kw class="kw" data-word="inquisitive">inquisitive</kw>, but remember this: "Education is what remains after one has forgotten everything he learned in school."</span> <span class="sen">What you learn is not as important as the fact that you learn.</span> <span class="sen"><span class="clue" id="clue-0">This is the heart of scholarship: moving from teacher-taught to master-inspired, on over to the point where you become a self-learner.</span></span> <span class="sen">So, take each subject seriously, and if something doesn't immediately <kw class="kw" data-word="engage">engage</kw> you, don't <kw class="kw" data-word="despair">despair</kw>.</span> <span class="sen"><kw class="kw" data-word="embrace">Embrace</kw> it as a challenge.</span> <span class="sen">Find a way to make it your own.</span></p>
+      <p><span class="para-num">4.</span> <span class="sen">Of course, you must still take care to sign up for courses which <kw class="kw" data-word="stimulate">stimulate</kw> your <kw class="kw" data-word="passion">passion</kw> and your <kw class="kw" data-word="intellectual">intellectual</kw> <kw class="kw" data-word="capacity">capacity</kw>.</span> <span class="sen">Don't be <kw class="kw" data-word="bound">bound</kw> by what other people think.</span> <span class="sen"><span class="clue" id="clue-1">Steve Jobs said, when you are in college, your passion will create many dots, and later in your life you will <kw class="kw" data-word="connect">connect</kw> them.</span></span> <span class="sen">So, don't worry too much about what job you will have; don't be too practical.</span> <span class="sen">If you like French or Korean, study it even if someone else tells you that it's not useful.</span> <span class="sen">Enjoy picking your "dots".</span> <span class="sen">Be assured that one day, you will find your own meaningful career, and you will connect a beautiful curve through those dots.</span></p>
+      <p><span class="para-num">5.</span> <span class="sen">You know that we always want you to do your best, but don't let the pressure of grades get to you.</span> <span class="sen">We care only that you try your very best, and that you learn.</span> <span class="sen">It is better that your greatest effort earns a lesser grade than that no effort earns you a <kw class="kw" data-word="decent">decent</kw> or higher grade.</span> <span class="sen">Grades in the end are simply letters fit to give the vain something to <kw class="kw" data-word="boast">boast</kw> about, and the lazy something to fear.</span> <span class="sen">You are too good to be either.</span> <span class="sen"><span class="clue" id="clue-2">The reward is not the grade but what you learn.</span></span></p>
+      <p><span class="para-num">6.</span> <span class="sen">More importantly, make friends and trust others.</span> <span class="sen">The friends you make in college can be the best ones you will ever have.</span> <span class="sen">During these years, when you move into adulthood, the friends you make in college live closer to you than your family.</span> <span class="sen">You will form <kw class="kw" data-word="bond">bonds</kw> of friendship that will <kw class="kw" data-word="blossom">blossom</kw> over many decades.</span> <span class="sen"><span class="clue" id="clue-3">Pick friends who are <kw class="kw" data-word="genuine">genuine</kw> and <kw class="kw" data-word="sincere">sincere</kw>.</span></span> <span class="sen">Select a few and become truly close to them.</span> <span class="sen">Don't worry about their hobbies, grades, or looks.</span> <span class="sen">Instead, trust your <kw class="kw" data-word="instinct">instincts</kw> when you make new friends.</span> <span class="sen">You are a genuine and sincere person; anyone would enjoy your friendship.</span> <span class="sen">So be confident, <kw class="kw" data-word="secure">secure</kw>, and <kw class="kw" data-word="proactive">proactive</kw>.</span> <span class="sen">If you think you like someone, tell them.</span> <span class="sen">You have very little to lose.</span> <span class="sen">Don't be afraid to trust.</span> <span class="sen">Give others the benefit of the doubt, and don't reduce anyone to <kw class="kw" data-word="stereotype">stereotypes</kw>.</span> <span class="sen">Nobody is perfect; as long as others are genuine, trust them and be good to them. They will give back.</span></p>
+      <p><span class="para-num">7.</span> <span class="sen">Remember also that your youth is full of strength and beauty, something that you will not <kw class="kw" data-word="comprehend">comprehend</kw> until it is gone.</span> <span class="sen">You must guard and <kw class="kw" data-word="cultivate">cultivate</kw> your strength and beauty.</span> <span class="sen">A healthy body and a sound mind are the greatest instruments you will ever possess.</span> <span class="sen">Enjoy life. Dance if you feel like it. Don't be afraid of what other people think.</span> <span class="sen">But also keep yourself safe and sound.</span> <span class="sen">Don't let the range of new experiences take your <kw class="kw" data-word="innocence">innocence</kw>, health, or <kw class="kw" data-word="curiosity">curiosity</kw> away from you.</span> <span class="sen">Treasure your youth and the university experience before you.</span></p>
+      <p><span class="para-num">8.</span> <span class="sen">College is the time when you have: the first taste of independence, the greatest amount of free time, the most <kw class="kw" data-word="flexibility">flexibility</kw> to change, the lowest cost for making mistakes.</span></p>
+      <p><span class="para-num">9.</span> <span class="sen"><span class="clue" id="clue-4"><kw class="kw" data-word="approach">Approach</kw> these years <kw class="kw" data-word="enthusiastically">enthusiastically</kw>!</span></span> <span class="sen">Make the most of your time.</span> <span class="sen">Become the great thinker you were born to be.</span> <span class="sen">Let your <kw class="kw" data-word="talent">talents</kw> <kw class="kw" data-word="evolve">evolve</kw> to their fullest <kw class="kw" data-word="potential">potential</kw>.</span> <span class="sen">Be <kw class="kw" data-word="bold">bold</kw>!</span> <span class="sen">Experiment! Learn and grow!</span> <span class="sen">We are enormously proud that you've made it this far, and we can't wait to see what you will become.</span></p>
+    `,
+    vocab: [
+      { word: 'participate', phon: '/pɑːˈtɪs.ɪ.peɪt/', defs: [{ pos: 'vi.', eng: 'take part in an activity or event', chn: '参加；参与' }] },
+      { word: 'incredible', phon: '/ɪnˈkred.ə.bəl/', defs: [{ pos: 'a.', eng: 'extremely good, large, or great', chn: '极好的；极大的' }, { pos: 'a.', eng: 'too strange to be believed', chn: '难以置信的' }] },
+      { word: 'undeniably', phon: '/ˌʌn.dɪˈnaɪ.ə.bli/', defs: [{ pos: 'ad.', eng: 'in an unquestionable or obvious manner', chn: '不可否认地；无可争辩地' }] },
+      { word: 'depart', phon: '/dɪˈpɑːt/', defs: [{ pos: 'v.', eng: 'leave, esp. when you are starting a journey', chn: '离开；启程' }] },
+      { word: 'inquisitive', phon: '/ɪnˈkwɪz.ə.tɪv/', defs: [{ pos: 'a.', eng: 'keen to learn about a lot of different things', chn: '好学的；好问的' }] },
+      { word: 'engage', phon: '/ɪnˈɡeɪdʒ/', defs: [{ pos: 'vt.', eng: 'attract and keep sb.\'s interest or attention', chn: '吸引住' }, { pos: 'vi.', eng: 'be doing or become involved in an activity', chn: '参与(活动)' }] },
+      { word: 'despair', phon: '/dɪˈspeər/', defs: [{ pos: 'vi.', eng: 'feel that there is no hope at all', chn: '绝望；感到无望' }, { pos: 'n.', eng: 'a feeling that you have no hope', chn: '绝望' }] },
+      { word: 'embrace', phon: '/ɪmˈbreɪs/', defs: [{ pos: 'vt.', eng: 'eagerly accept a new idea, opinion', chn: '欣然接受' }, { pos: 'v.', eng: 'put your arms around sb.', chn: '拥抱' }] },
+      { word: 'stimulate', phon: '/ˈstɪm.jə.leɪt/', defs: [{ pos: 'vt.', eng: 'encourage sb. by making them excited', chn: '激发；激励' }] },
+      { word: 'intellectual', phon: '/ˌɪn.təlˈek.tʃu.əl/', defs: [{ pos: 'a.', eng: 'relating to the ability to understand and think', chn: '智力的；脑力的' }] },
+      { word: 'capacity', phon: '/kəˈpæs.ə.ti/', defs: [{ pos: 'n.', eng: 'sb.\'s ability to do sth.', chn: '能力；才能' }, { pos: 'n.', eng: 'amount of space a container has', chn: '容量' }] },
+      { word: 'bound', phon: '/baʊnd/', defs: [{ pos: 'vt.', eng: '(past part. of bind) limit what sb. is allowed to do', chn: '使受约束' }] },
+      { word: 'connect', phon: '/kəˈnekt/', defs: [{ pos: 'vt.', eng: 'join two or more things together', chn: '联结；连接' }] },
+      { word: 'decent', phon: '/ˈdiː.sənt/', defs: [{ pos: 'a.', eng: 'of a good enough standard or quality', chn: '相当好的；像样的' }] },
+      { word: 'boast', phon: '/bəʊst/', defs: [{ pos: 'v.', eng: 'talk too proudly about your abilities', chn: '夸口；吹嘘' }] },
+      { word: 'bond', phon: '/bɒnd/', defs: [{ pos: 'n.', eng: 'sth. that unites two or more people', chn: '纽带；关系' }, { pos: 'vi.', eng: 'develop a special relationship', chn: '培养关系' }] },
+      { word: 'blossom', phon: '/ˈblɒs.əm/', defs: [{ pos: 'vi.', eng: 'develop and become more successful', chn: '发展；成长；繁盛' }] },
+      { word: 'genuine', phon: '/ˈdʒen.ju.ɪn/', defs: [{ pos: 'a.', eng: 'honest, friendly, and sincere', chn: '真诚的' }, { pos: 'a.', eng: 'real, rather than pretended', chn: '真正的' }] },
+      { word: 'sincere', phon: '/sɪnˈsɪər/', defs: [{ pos: 'a.', eng: 'honest and true', chn: '真诚的；诚挚的' }] },
+      { word: 'instinct', phon: '/ˈɪn.stɪŋkt/', defs: [{ pos: 'n.', eng: 'a natural tendency to behave in a particular way', chn: '本能；直觉；天性' }] },
+      { word: 'secure', phon: '/sɪˈkjʊər/', defs: [{ pos: 'a.', eng: 'feeling confident and safe', chn: '自信的；安心的' }, { pos: 'a.', eng: 'safe from attack', chn: '安全的' }] },
+      { word: 'proactive', phon: '/ˌprəʊˈæk.tɪv/', defs: [{ pos: 'a.', eng: 'taking action before problems develop', chn: '积极的；先发制人的' }] },
+      { word: 'stereotype', phon: '/ˈster.i.ə.taɪp/', defs: [{ pos: 'n.', eng: 'a very firm and simple idea about what a type of person is like', chn: '模式化的思想；旧框框' }] },
+      { word: 'comprehend', phon: '/ˌkɒm.prɪˈhend/', defs: [{ pos: 'v.', eng: 'understand sth. that is complicated', chn: '理解，领悟' }] },
+      { word: 'cultivate', phon: '/ˈkʌl.tɪ.veɪt/', defs: [{ pos: 'vt.', eng: 'work hard to develop a particular skill or quality', chn: '培养，养成' }, { pos: 'vt.', eng: 'prepare land for growing crops', chn: '耕作' }] },
+      { word: 'innocence', phon: '/ˈɪn.ə.səns/', defs: [{ pos: 'n.', eng: 'lack of life experience', chn: '单纯；天真' }, { pos: 'n.', eng: 'not guilty of a crime', chn: '清白；无罪' }] },
+      { word: 'curiosity', phon: '/ˌkjʊə.riˈɒs.ə.ti/', defs: [{ pos: 'n.', eng: 'the desire to know about sth.', chn: '好奇心' }] },
+      { word: 'flexibility', phon: '/ˌflek.səˈbɪl.ə.ti/', defs: [{ pos: 'n.', eng: 'the ability to change easily', chn: '灵活性' }] },
+      { word: 'approach', phon: '/əˈprəʊtʃ/', defs: [{ pos: 'vt.', eng: 'deal with a situation or problem', chn: '处理；对付' }, { pos: 'v.', eng: 'move closer to', chn: '接近' }] },
+      { word: 'enthusiastically', phon: '/ɪnˌθjuː.ziˈæs.tɪk.li/', defs: [{ pos: 'ad.', eng: 'in a way that shows enthusiasm', chn: '热心地；热衷地' }] },
+      { word: 'talent', phon: '/ˈtæl.ənt/', defs: [{ pos: 'n.', eng: 'a natural ability to do sth. well', chn: '天资；天赋；才能' }] },
+      { word: 'evolve', phon: '/ɪˈvɒlv/', defs: [{ pos: 'v.', eng: 'develop and change gradually', chn: '逐步发展；逐渐演变' }] },
+      { word: 'potential', phon: '/pəˈten.ʃəl/', defs: [{ pos: 'n.', eng: 'possibility to develop in the future', chn: '潜力；潜能' }, { pos: 'a.', eng: 'likely in the future', chn: '潜在的' }] },
+      { word: 'bold', phon: '/bəʊld/', defs: [{ pos: 'a.', eng: 'not afraid of taking risks', chn: '果敢的；大胆的' }] }
+    ],
+    qs: [
+      { type:'radio', errorType:'细节题', typeLabel:'第 1 题', clueId: 'clue-0', q:'1. What does the father consider as the "heart of scholarship"?', options:['A) Getting high grades in all subjects without exception.', 'B) Moving from teacher-taught to becoming a self-learner.', 'C) Memorizing everything learned in school completely.', 'D) Taking courses that guarantee a well-paying job.'], correct: 1, fb_ok: '回答正确！第三段指出：“This is the heart of scholarship: moving from teacher-taught to master-inspired, on over to the point where you become a self-learner.” (做学问的核心是：从老师教导，到大师启发，最终成为自我学习者。)', fb_bad: '回答错误。第三段指出：“This is the heart of scholarship: moving from teacher-taught to master-inspired, on over to the point where you become a self-learner.” (做学问的核心是成为自我学习者。)' },
+      { type:'radio', errorType:'细节题', typeLabel:'第 2 题', clueId: 'clue-1', q:'2. What is Steve Jobs\' advice mentioned in the letter?', options:['A) Be practical and only study useful subjects.', 'B) Your passion will create dots that you will connect later in life.', 'C) French and Korean are the most useful languages in modern society.', 'D) You should always follow what other people think.'], correct: 1, fb_ok: '回答正确！第四段明确引用了乔布斯的话：“...your passion will create many dots, and later in your life you will connect them.” (激情会创造许多点，在未来你会将它们串联起来。)', fb_bad: '回答错误。第四段明确引用了乔布斯的话：“...your passion will create many dots, and later in your life you will connect them.”' },
+      { type:'radio', errorType:'推断题', typeLabel:'第 3 题', clueId: 'clue-2', q:'3. How does the father view the importance of grades?', options:['A) They are the only reliable standard to measure a student\'s ability.', 'B) Earning a high grade without effort is better than trying hard.', 'C) The real reward is what you learn, not simply the letter grade.', 'D) Grades are essential for giving students something to boast about.'], correct: 2, fb_ok: '回答正确！第五段提到：“The reward is not the grade but what you learn.” (真正的回报不是分数，而是你学到的知识。)', fb_bad: '回答错误。第五段提到：“The reward is not the grade but what you learn.” (真正的回报不是分数，而是你学到的知识。)' },
+      { type:'radio', errorType:'细节题', typeLabel:'第 4 题', clueId: 'clue-3', q:'4. According to the letter, how should one choose friends in college?', options:['A) By evaluating their looks, hobbies, and academic grades.', 'B) By trusting one\'s instincts and selecting genuine, sincere people.', 'C) By picking people who are perfect and have no stereotypes.', 'D) By finding those who live closest to your family.'], correct: 1, fb_ok: '回答正确！第六段建议：“Pick friends who are genuine and sincere... trust your instincts when you make new friends.” (选择真诚的朋友，并相信自己的直觉。)', fb_bad: '回答错误。第六段建议：“Pick friends who are genuine and sincere... trust your instincts when you make new friends.”' },
+      { type:'radio', errorType:'主旨题', typeLabel:'第 5 题', clueId: 'clue-4', q:'5. What is the overall tone of the father\'s letter?', options:['A) Strict and demanding.', 'B) Disappointed and worried.', 'C) Indifferent and casual.', 'D) Encouraging and affectionate.'], correct: 3, fb_ok: '回答正确！信中通篇使用了 "proud", "encourage", "make the most of", "enthusiastically" 等词汇，充满了父亲对孩子的鼓励与关爱。', fb_bad: '回答错误。信中通篇使用了 "proud", "encourage", "make the most of", "enthusiastically" 等词汇，充满了父亲对孩子的鼓励与关爱。' }
+    ]
+  },
+  // ----------------- TRANSLATION -----------------
+  {
+    type: 'translation',
+    title: 'Chinese to English Translation',
+    theme: '中国传统文化 / 孔子',
+    wordCount: '3 Sentences',
+    content: `
+      <div style="background:var(--blue-light); padding:16px; border-radius:8px; border-left:4px solid var(--blue); margin-bottom:20px;">
+        <h3 style="color:var(--blue-dark); font-size:1rem; margin-bottom:8px;">📝 汉译英答题技巧 (Translation Tips)</h3>
+        <ul style="font-size:0.9rem; color:var(--slate-700); line-height:1.6; padding-left:20px; margin:0;">
+          <li><strong>分析句子结构</strong>：找出句子的主语、谓语和宾语。中文常省略主语或使用流水句，译成英文时需补充完整主语，并使用从句或非谓语动词连接。</li>
+          <li><strong>注意时态语态</strong>：描述历史事实（如孔子的生平）通常用一般过去时；描述客观真理、书籍内容或现状（如《论语》收录思想、当今的影响）通常用一般现在时或现在完成时。</li>
+          <li><strong>核心词汇积累</strong>：四级翻译常考中国历史文化、传统节日、社会发展等主题。遇到不会的专有名词，可用简单的同义词替代，保证句子通顺。</li>
+        </ul>
+      </div>
+      <h3 style="font-size:1.05rem; color:var(--slate-900); margin-bottom:10px;">🌟 文化背景词汇 (Culture Vocab)</h3>
+      <div style="font-size:0.95rem; line-height:1.8; color:var(--slate-700);">
+        <p>• <b>Confucius</b> /kənˈfjuː.ʃəs/ : 孔子</p>
+        <p>• <b>thinker</b> : 思想家</p>
+        <p>• <b>educator</b> : 教育家</p>
+        <p>• <b>Confucianism</b> /kənˈfjuː.ʃə.nɪ.zəm/ : 儒家学派；儒家思想</p>
+        <p>• <b>founder</b> : 创始人</p>
+        <p>• <b>The Analects</b> /ðə ˈæn.ə.lekts/ : 《论语》</p>
+        <p>• <b>classic</b> : 经典著作</p>
+      </div>
+    `,
+    vocab: [
+      { word: 'Confucius', phon: '/kənˈfjuː.ʃəs/', defs: [{ pos: 'n.', chn: '孔子 (中国古代著名思想家、教育家)' }] },
+      { word: 'Confucianism', phon: '/kənˈfjuː.ʃə.nɪ.zəm/', defs: [{ pos: 'n.', chn: '儒家学派；儒家思想' }] },
+      { word: 'The Analects', phon: '/ðə ˈæn.ə.lekts/', defs: [{ pos: 'n.', chn: '《论语》' }] },
+      { word: 'thinker', phon: '/ˈθɪŋ.kər/', defs: [{ pos: 'n.', chn: '思想家' }] },
+      { word: 'educator', phon: '/ˈedʒ.u.keɪ.tər/', defs: [{ pos: 'n.', chn: '教育家' }] },
+      { word: 'founder', phon: '/ˈfaʊn.dər/', defs: [{ pos: 'n.', chn: '创始人' }] },
+      { word: 'classic', phon: '/ˈklæs.ɪk/', defs: [{ pos: 'n.', chn: '经典著作' }, { pos: 'adj.', chn: '经典的' }] }
+    ],
+    qs: [
+      { type:'translation', errorType:'句子翻译', typeLabel:'第 1 题', q:'1. 孔子（Confucius）是中国历史上著名的思想家、教育家，是儒家学派（Confucianism）的创始人。', keys: ['thinker', 'educator', 'founder'], refAnswer: 'Confucius is a famous thinker and educator in Chinese history, and the founder of Confucianism.' },
+      { type:'translation', errorType:'句子翻译', typeLabel:'第 2 题', q:'2. 《论语》（The Analects）收录了孔子的思想。它是中国古代文化的经典著作（classic），对后来历代思想家和文学家产生了很大影响。', keys: ['classic', 'influence'], refAnswer: 'The Analects records the thoughts of Confucius. It is a classic of ancient Chinese culture and has had a great influence on thinkers and writers of past dynasties.' },
+      { type:'translation', errorType:'句子翻译', typeLabel:'第 3 题', q:'3. 如今，孔子的学说不仅受到中国人的重视，也越来越得到整个国际社会的关注。', keys: ['international', 'attention'], refAnswer: 'Nowadays, Confucius\'s teachings are not only valued by the Chinese people, but also increasingly attracting the attention of the whole international community.' }
+    ]
+  }
+];
+
+// Global State Array for tracking user answers & submissions per passage
+let userState = [];
+
+// ══════════════════════════════════════════════════════════
+//  INITIALIZATION & RENDER
+// ══════════════════════════════════════════════════════════
+function init() {
+  document.getElementById('unit-tag').textContent = UNIT_NAME;
+
+  // Initialize state array
+  PASSAGES.forEach(p => {
+    userState.push({
+      submitted: false,
+      answers: new Array(p.qs.length).fill(null),
+      score: 0,
+      errors: {}
+    });
+  });
+
+  // Bind Text Tabs
+  document.querySelectorAll('.text-tab').forEach(tab => {
+    tab.addEventListener('click', (e) => {
+      document.querySelectorAll('.text-tab').forEach(t => t.classList.remove('active'));
+      e.target.classList.add('active');
+      loadPassage(parseInt(e.target.dataset.idx));
+    });
+  });
+
+  // Global click listener to clear active UI
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.vocab-chip') &&
+        !e.target.closest('.kw') &&
+        !e.target.closest('.locate-btn') &&
+        !e.target.closest('.vocab-popup')) {
+      document.querySelectorAll('.sen.highlight').forEach(el => el.classList.remove('highlight'));
+      document.querySelectorAll('.clue.active').forEach(el => el.classList.remove('active'));
+      closeVocabPopup();
+    }
+  });
+
+  // Action Buttons
+  document.getElementById('btn-restart-modal').addEventListener('click', resetCurrentPassage);
+  document.getElementById('btn-restart-main').addEventListener('click', resetCurrentPassage);
+
+  // Load initial passage
+  loadPassage(0);
+}
+
+function loadPassage(idx) {
+  currentPassageIdx = idx;
+  const p = PASSAGES[idx];
+  const state = userState[idx];
+
+  // Configure UI text based on type
+  if (p.type === 'reading') {
+    document.getElementById('text-tag-display').textContent = idx === 0 ? 'Text A' : 'Text B';
+    document.getElementById('text-tag-display').style.display = 'inline-block';
+    document.getElementById('left-panel-label').textContent = '第一部分 · 阅读文章';
+    document.getElementById('right-panel-label').textContent = '第二部分 · 阅读选择题';
+  } else {
+    document.getElementById('text-tag-display').style.display = 'none';
+    document.getElementById('left-panel-label').textContent = '第三部分 · 翻译训练 (Translation)';
+    document.getElementById('right-panel-label').textContent = '汉译英实训';
+  }
+
+  // Render Left Panel Info
+  document.getElementById('pt-name').textContent = p.title;
+  document.getElementById('pt-theme').textContent = p.theme;
+  document.getElementById('pt-wordcount').textContent = p.wordCount;
+
+  const articleEl = document.getElementById('article-text');
+  articleEl.innerHTML = p.content;
+
+  // Add click to keywords in article (if any)
+  articleEl.querySelectorAll('.kw').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      showVocabPopup(e, el.dataset.word, false);
+    });
+  });
+
+  // Render Vocab bar
+  const chipsEl = document.getElementById('vocab-chips');
+  chipsEl.innerHTML = '';
+  p.vocab.forEach(v => {
+    const ch = document.createElement('div');
+    ch.className = 'vocab-chip';
+    ch.innerHTML = `<span class="vw">${v.word}</span>`;
+    ch.addEventListener('click', (e) => {
+      e.stopPropagation();
+      scrollToAndHighlightSentence(v.word);
+      showVocabPopup(e, v.word, true);
+    });
+    chipsEl.appendChild(ch);
+  });
+
+  // Render Tasks dynamically based on saved states
+  const container = document.getElementById('tasks-container');
+  container.innerHTML = '';
+  p.qs.forEach((q, qi) => {
+    const card = document.createElement('div');
+    card.className = 'task-card';
+
+    let interactHtml = '';
+
+    if (q.type === 'radio') {
+      interactHtml = `<div class="options" id="opts-${qi}">` + q.options.map((opt, oi) => {
+        const isChecked = state.answers[qi] === oi ? 'checked' : '';
+        return `
+          <label class="opt-label" id="opt-${qi}-${oi}">
+            <input type="radio" name="q${qi}" value="${oi}" ${isChecked} onclick="saveAnswer(${qi}, ${oi}, event)"> <span>${opt}</span>
+          </label>
+        `;
+      }).join('') + `</div>`;
+    } else if (q.type === 'translation') {
+      const val = state.answers[qi] || '';
+      interactHtml = `<textarea class="text-input" id="trans-${qi}" rows="3" placeholder="请输入你的英文翻译..." oninput="saveTextAnswer(${qi}, event)">${val}</textarea>`;
+    }
+
+    let footerHtml = '';
+    if (q.type === 'radio') {
+      footerHtml = `<div class="task-footer"><div class="locate-btn" id="locate-${qi}" onclick="scrollToClue('${q.clueId}', event)">🔍 定位原文</div></div>`;
+    }
+
+    const badgeClass = q.type === 'translation' ? 'badge-trans' : 'badge-reading';
+
+    card.innerHTML = `
+      <div class="task-header">
+        <span class="task-badge ${badgeClass}">${q.errorType}</span>
+        <span class="task-type-label">${q.typeLabel}</span>
+      </div>
+      <div class="task-q">${q.q}</div>
+      ${interactHtml}
+      <div class="feedback" id="fb-${qi}"></div>
+      ${footerHtml}
+    `;
+    container.appendChild(card);
+  });
+
+  // Restore Submit Button State
+  const submitBtn = document.getElementById('btn-submit');
+  const restartMainBtn = document.getElementById('btn-restart-main');
+
+  if (state.submitted) {
+    applySubmittedUI();
+  } else {
+    submitBtn.innerHTML = '提交答案 ↗';
+    submitBtn.onclick = handleInitialSubmit;
+    restartMainBtn.style.display = 'none';
+  }
+}
+
+// Inline handler to save unsubmitted radio selections
+window.saveAnswer = function(qi, oi, event) {
+  event.stopPropagation();
+  userState[currentPassageIdx].answers[qi] = oi;
+};
+
+window.saveTextAnswer = function(qi, event) {
+  userState[currentPassageIdx].answers[qi] = event.target.value;
+};
+
+// ══════════════════════════════════════════════════════════
+//  SCROLL & HIGHLIGHT
+// ══════════════════════════════════════════════════════════
+function scrollToAndHighlightSentence(wordKey) {
+  document.querySelectorAll('.sen.highlight').forEach(s => s.classList.remove('highlight'));
+  document.querySelectorAll('.clue.active').forEach(el => el.classList.remove('active'));
+
+  const kwEl = document.querySelector(`.article .kw[data-word="${wordKey.toLowerCase()}"]`) || document.querySelector(`.article .kw[data-word="${wordKey}"]`);
+  if (!kwEl) return;
+
+  const senEl = kwEl.closest('.sen');
+  if (senEl) {
+    senEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    senEl.classList.add('highlight');
+  }
+}
+
+function scrollToClue(clueId, event) {
+  event.stopPropagation();
+  document.querySelectorAll('.sen.highlight').forEach(s => s.classList.remove('highlight'));
+  document.querySelectorAll('.clue.active').forEach(el => el.classList.remove('active'));
+
+  const clueEl = document.getElementById(clueId);
+  if (clueEl) {
+    clueEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    clueEl.classList.add('active');
+  }
+}
+
+// ══════════════════════════════════════════════════════════
+//  LOGIC: Submission & Report
+// ══════════════════════════════════════════════════════════
+function applySubmittedUI() {
+  const state = userState[currentPassageIdx];
+  const qs = PASSAGES[currentPassageIdx].qs;
+
+  qs.forEach((q, qi) => {
+    const ans = state.answers[qi];
+    const fbEl = document.getElementById(`fb-${qi}`);
+
+    if (q.type === 'radio') {
+      const opts = document.querySelectorAll(`#opts-${qi} .opt-label`);
+      const locBtn = document.getElementById(`locate-${qi}`);
+      opts.forEach(o => o.classList.remove('correct-opt','wrong-opt'));
+      document.querySelectorAll(`input[name="q${qi}"]`).forEach(inp => inp.disabled = true);
+
+      if (ans === q.correct) {
+        opts[q.correct].classList.add('correct-opt');
+        fbEl.className = 'feedback show ok';
+        fbEl.innerHTML = q.fb_ok;
+      } else {
+        if (ans !== null) opts[ans].classList.add('wrong-opt');
+        opts[q.correct].classList.add('correct-opt');
+        fbEl.className = 'feedback show bad';
+        fbEl.innerHTML = q.fb_bad;
+      }
+      if(locBtn) locBtn.classList.add('show');
+    }
+    else if (q.type === 'translation') {
+      const inp = document.getElementById(`trans-${qi}`);
+      inp.disabled = true;
+      const val = (ans || '').toLowerCase();
+      const missing = q.keys.filter(k => !val.includes(k.toLowerCase()));
+
+      if (missing.length === 0 && val.trim().length > 0) {
+        inp.classList.add('correct-input');
+        fbEl.className = 'feedback show ok';
+        fbEl.innerHTML = `✓ 核心关键词（${q.keys.join(', ')}）均已涵盖！<br><em style="color:var(--green);font-size:.85rem;display:block;margin-top:6px;">参考译文：${q.refAnswer}</em>`;
+      } else {
+        inp.classList.add('wrong-input');
+        fbEl.className = 'feedback show ref';
+        fbEl.innerHTML = `⚠ 注意：缺少核心表达 <strong>${missing.join(', ')}</strong><br><em style="font-size:.85rem;display:block;margin-top:6px;">参考译文：${q.refAnswer}</em><br><small style="color:var(--slate-500)">*系统通过核心关键词进行初步评估，请仔细对比参考译文进行自查。</small>`;
+      }
+    }
+  });
+
+  const submitBtn = document.getElementById('btn-submit');
+  submitBtn.innerHTML = `📊 生成练习报告`;
+  submitBtn.onclick = showReportModal;
+  document.getElementById('btn-restart-main').style.display = 'flex';
+}
+
+function handleInitialSubmit() {
+  const qs = PASSAGES[currentPassageIdx].qs;
+  const state = userState[currentPassageIdx];
+
+  state.submitted = true;
+  state.score = 0;
+  state.errors = {};
+
+  qs.forEach((q, qi) => {
+    const ans = state.answers[qi];
+    if (q.type === 'radio') {
+      if (ans === q.correct) {
+        state.score++;
+      } else {
+        state.errors[q.errorType] = (state.errors[q.errorType] || 0) + 1;
+      }
+    } else if (q.type === 'translation') {
+      const val = (ans || '').toLowerCase();
+      const missing = q.keys.filter(k => !val.includes(k.toLowerCase()));
+      if (missing.length === 0 && val.trim().length > 0) {
+        state.score++;
+      } else {
+        state.errors['翻译漏词'] = (state.errors['翻译漏词'] || 0) + 1;
+      }
+    }
+  });
+
+  applySubmittedUI();
+}
+
+function showReportModal() {
+  const qsLen = PASSAGES[currentPassageIdx].qs.length;
+  const state = userState[currentPassageIdx];
+  const isTrans = PASSAGES[currentPassageIdx].type === 'translation';
+
+  document.getElementById('stat-score').textContent = `${state.score}/${qsLen}`;
+  document.getElementById('stat-acc').textContent = `${Math.round((state.score / qsLen) * 100)}%`;
+  document.getElementById('stat-acc').style.color = (state.score / qsLen) >= 0.8 ? 'var(--green)' : 'var(--amber)';
+
+  const barsWrap = document.getElementById('bars-wrapper');
+  barsWrap.innerHTML = '';
+
+  if (isTrans) {
+    // 定制化翻译报告
+    document.getElementById('chart-title').textContent = '翻译点评摘要 (Translation Feedback)';
+    let feedbackHtml = '<div style="text-align:left; font-size:0.9rem; line-height:1.6; color:var(--slate-700);">';
+    let missedCount = 0;
+    PASSAGES[currentPassageIdx].qs.forEach((q, qi) => {
+       const ans = state.answers[qi] || '';
+       const missing = q.keys.filter(k => !ans.toLowerCase().includes(k.toLowerCase()));
+       if(missing.length > 0 && ans.trim() !== '') missedCount++;
+       else if(ans.trim() === '') missedCount++;
+
+       feedbackHtml += `<div style="margin-bottom:10px; padding:10px; background:var(--slate-50); border-radius:6px; border-left:3px solid ${missing.length===0 && ans.trim()!=='' ? 'var(--green)' : 'var(--amber)'}">
+         <b>第 ${qi+1} 句：</b><br>
+         ${missing.length === 0 && ans.trim()!=='' ? '<span style="color:var(--green)">✓ 核心词汇全部命中</span>' : (ans.trim()==='' ? '<span style="color:var(--amber)">⚠ 未作答</span>' : `<span style="color:var(--amber)">⚠ 遗漏核心词汇：${missing.join(', ')}</span>`)}
+       </div>`;
+    });
+    feedbackHtml += `<div style="margin-top:15px; font-weight:bold; color:var(--blue-dark);">系统总评：${missedCount === 0 ? '非常优秀！核心词汇掌握精准，请继续保持长难句句型结构的打磨。' : '翻译核心词汇的积累有待加强，请结合报告和参考译文，重点复习标黄的遗漏词汇！'}</div></div>`;
+    barsWrap.innerHTML = feedbackHtml;
+
+  } else {
+    // 阅读题图表报告
+    document.getElementById('chart-title').textContent = '错题类型分析 (错题数量)';
+    const totalErrors = qsLen - state.score;
+    if (totalErrors === 0) {
+      barsWrap.innerHTML = '<div style="color:var(--green); font-weight:bold; margin-top:10px;">满分！恭喜你，没有任何错题 🎉</div>';
+    } else {
+      let maxErr = 0;
+      for (let key in state.errors) { if (state.errors[key] > maxErr) maxErr = state.errors[key]; }
+
+      for (let key in state.errors) {
+        let count = state.errors[key];
+        if (count === 0 && PASSAGES[currentPassageIdx].type === 'translation' && key !== '翻译漏词') continue;
+        if (count === 0 && PASSAGES[currentPassageIdx].type === 'reading' && key === '翻译漏词') continue;
+
+        let pct = maxErr === 0 ? 0 : (count / 3) * 100;
+        if (pct > 100) pct = 100;
+
+        barsWrap.innerHTML += `
+          <div class="bar-wrap">
+            <div class="bar-label">${key}</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: ${pct}%"></div>
+            </div>
+            <div class="bar-val">${count}</div>
+          </div>
+        `;
+      }
+    }
+  }
+
+  document.getElementById('single-overlay').classList.add('show');
+}
+
+function showGlobalReportModal() {
+  let html = `<table class="global-table">
+    <tr style="border-bottom:2px solid var(--slate-300);">
+      <th style="padding:10px 5px;">测试模块 (Module)</th>
+      <th style="padding:10px 5px; text-align:center;">状态 (Status)</th>
+      <th style="padding:10px 5px; text-align:center;">得分 / 匹配率</th>
+    </tr>`;
+
+  PASSAGES.forEach((p, idx) => {
+    const state = userState[idx];
+    const status = state.submitted ? '<span style="color:var(--green);font-weight:bold;">已交卷</span>' : '<span style="color:var(--amber);font-weight:bold;">未完成</span>';
+    let scoreText = '-';
+
+    if (state.submitted) {
+      if (p.type === 'reading') {
+         scoreText = `<b>${state.score}/${p.qs.length}</b> &nbsp;(<span style="color:var(--blue)">${Math.round(state.score/p.qs.length*100)}%</span>)`;
+      } else {
+         scoreText = `<b>${state.score}/${p.qs.length}</b> 句核心词命中`;
+      }
+    }
+
+    let moduleName = p.type === 'reading' ? (idx===0 ? 'Text A Reading' : 'Text B Reading') : 'Translation Practice';
+
+    html += `<tr>
+      <td style="padding:12px 5px;"><b>${moduleName}</b><br><span style="font-size:0.8rem;color:var(--slate-500)">${p.title}</span></td>
+      <td style="padding:12px 5px; text-align:center;">${status}</td>
+      <td style="padding:12px 5px; text-align:center; font-size:1.05rem;">${scoreText}</td>
+    </tr>`;
+  });
+
+  html += `</table>`;
+
+  document.getElementById('global-report-content').innerHTML = html;
+  document.getElementById('global-overlay').classList.add('show');
+}
+
+function resetCurrentPassage() {
+  document.getElementById('single-overlay').classList.remove('show');
+
+  userState[currentPassageIdx] = {
+    submitted: false,
+    answers: new Array(PASSAGES[currentPassageIdx].qs.length).fill(null),
+    score: 0,
+    errors: {}
+  };
+
+  loadPassage(currentPassageIdx);
+  document.getElementById('tasks-panel').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══════════════════════════════════════════════════════════
+//  VOCAB POPUP
+// ══════════════════════════════════════════════════════════
+let currentWordToSpeak = '';
+
+function showVocabPopup(e, wordKey, centerScreen = false) {
+  const vocab = PASSAGES[currentPassageIdx].vocab;
+  const entry = vocab.find(v => v.word.toLowerCase() === wordKey.toLowerCase());
+  if (!entry) return;
+  const popup = document.getElementById('vocab-popup');
+
+  document.getElementById('vp-word').textContent = entry.word;
+  document.getElementById('vp-phon').textContent = entry.phon || '';
+  currentWordToSpeak = entry.word;
+
+  const defsContainer = document.getElementById('vp-defs-container');
+  defsContainer.innerHTML = '';
+
+  entry.defs.forEach(def => {
+    let posHtml = def.pos ? `<span class="vp-pos">${def.pos}</span> ` : '';
+    let engHtml = def.eng ? `<div class="vp-eng">${def.eng}</div>` : '';
+    let chnHtml = def.chn ? `<div class="vp-chn">${def.chn}</div>` : '';
+
+    defsContainer.innerHTML += `
+      <div class="vp-def-block">
+        ${posHtml}
+        ${engHtml}
+        ${chnHtml}
+      </div>
+    `;
+  });
+
+  popup.style.display = 'block';
+
+  if (centerScreen) {
+    popup.style.top = '50%'; popup.style.left = '50%';
+    popup.style.transform = 'translate(-50%, -50%)';
+  } else {
+    popup.style.transform = 'none';
+    const r = e.target.getBoundingClientRect();
+    let top = r.bottom + window.scrollY + 8;
+    let left = r.left + window.scrollX;
+    const pw = popup.offsetWidth;
+    if (left + pw > window.innerWidth - 20) left = window.innerWidth - pw - 20;
+    if (top + popup.offsetHeight > window.innerHeight + window.scrollY - 20)
+      top = r.top + window.scrollY - popup.offsetHeight - 8;
+
+    popup.style.top  = top  + 'px';
+    popup.style.left = left + 'px';
+  }
+
+  document.querySelectorAll('.kw').forEach(el => el.classList.remove('active'));
+  if (e.target.classList.contains('kw')) e.target.classList.add('active');
+}
+
+document.getElementById('vp-speak').addEventListener('click', () => {
+  if(currentWordToSpeak) speak(currentWordToSpeak);
+});
+
+function closeVocabPopup() {
+  document.getElementById('vocab-popup').style.display = 'none';
+  document.querySelectorAll('.kw').forEach(el => el.classList.remove('active'));
+}
+
+document.getElementById('vp-close').addEventListener('click', closeVocabPopup);
+
+// ══════════════════════════════════════════════════════════
+//  PRINT LOGIC
+// ══════════════════════════════════════════════════════════
+function printSingleReport() {
+  document.getElementById('single-overlay').classList.add('print-active');
+  window.print();
+  setTimeout(() => { document.getElementById('single-overlay').classList.remove('print-active'); }, 500);
+}
+
+function printGlobalReport() {
+  document.getElementById('global-overlay').classList.add('print-active');
+  window.print();
+  setTimeout(() => { document.getElementById('global-overlay').classList.remove('print-active'); }, 500);
+}
+
+init();
+</script>
+</body>
+</html>
